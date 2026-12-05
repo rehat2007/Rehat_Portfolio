@@ -2,15 +2,15 @@ const TECHNOLOGIES = [
   "TypeScript",
   "React",
   "Next.js",
-  "WebGL",
   "Three.js",
   "GSAP",
   "Node.js",
-  "Rust",
   "Figma",
-  "GLSL",
   "MongoDB",
   "Framer Motion",
+  "Express.js",
+  "Tailwind CSS",
+  "better auth",
 ];
 
 function MarqueeGroup() {

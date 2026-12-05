@@ -22,23 +22,26 @@ export function About() {
         <div className="about-grid">
           <div className="about-copy">
             <p className="reveal">
-              I care about the last 10%: the easing curve, the empty state, the way a button responds when
-              you press it. As a full-stack developer, I build products that feel considered from the
-              interface down to the data model.
+              I&rsquo;m a Full-Stack Web Developer who enjoys turning ideas into functional, meaningful
+              digital experiences.
             </p>
             <p className="reveal" style={{ "--d": 1 } as CSSProperties}>
-              Most of my work lives where engineering and product overlap. I write the code, wire the
-              state, shape the API, and make sure the result still feels good on a slow connection.
+              I love building things for the web, exploring how technology works behind the scenes, and
+              solving problems through code. From designing clean, responsive interfaces to developing
+              backend systems and working with databases, I enjoy every part of the development process.
             </p>
             <p className="reveal" style={{ "--d": 2 } as CSSProperties}>
-              Outside of work you&rsquo;ll usually find me learning something new, refining my setup, and
-              exploring the web platform.
+              Currently, I&rsquo;m pursuing a degree in Computer Science while continuously improving my
+              development skills through hands-on projects and real-world problem solving.
             </p>
-            <p className="signature reveal" style={{ "--d": 3 } as CSSProperties}>
+            <p className="reveal" style={{ "--d": 3 } as CSSProperties}>
+              I believe the best way to learn is to build, experiment, make mistakes, and keep improving.
+            </p>
+            <p className="signature reveal" style={{ "--d": 4 } as CSSProperties}>
               &mdash; Rehat
             </p>
 
-            <div className="toolkit reveal" style={{ "--d": 4 } as CSSProperties}>
+            <div className="toolkit reveal" style={{ "--d": 5 } as CSSProperties}>
               <span className="mono-label">Daily toolkit</span>
               <div className="chips">
                 {[

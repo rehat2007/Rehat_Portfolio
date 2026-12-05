@@ -58,7 +58,7 @@ export default function OpengraphImage() {
             }}
           >
             <div style={{ width: 10, height: 10, borderRadius: 99, background: "#c9f75a" }} />
-            Available for select projects / {site.profile.location}
+            {site.profile.availability} / {site.profile.country}
           </div>
           <div
             style={{

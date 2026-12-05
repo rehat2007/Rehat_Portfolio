@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef } from "react";
 import { site } from "@/content/site";
 import { gsap } from "@/lib/gsap";
 import { startLenis, stopLenis } from "@/lib/lenis";
+import { useDialogScroll } from "@/lib/useDialogScroll";
 import { Icon } from "@/components/ui/Icons";
 
 type ArticleDialogProps = {
@@ -54,6 +55,9 @@ export function ArticleDialog({ index, onClose }: ArticleDialogProps) {
     };
   }, []);
 
+  // Created after the dialog is shown so the scroll container has real dimensions.
+  useDialogScroll(scrollRef, index !== null, index);
+
   const requestClose = useCallback(() => {
     if (closingRef.current) return;
     closingRef.current = true;
@@ -102,7 +106,7 @@ export function ArticleDialog({ index, onClose }: ArticleDialogProps) {
       }}
     >
       <div className="dialog-card" ref={cardRef}>
-        <div className="dialog-scroll" ref={scrollRef}>
+        <div className="dialog-scroll" ref={scrollRef} data-lenis-prevent>
           <div className="article-head">
             <div>
               <p className="mono-label" style={{ marginBottom: "0.6rem" }}>

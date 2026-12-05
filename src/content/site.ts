@@ -1,4 +1,4 @@
-export type ProjectCategory = "Full-stack" | "Marketplace" | "Data" | "E-commerce";
+export type ProjectCategory = "Full-stack" | "Marketplace" | "Data" | "E-commerce" | "Developer tools";
 
 export type SocialIcon = "github" | "x" | "linkedin" | "mail";
 
@@ -28,6 +28,7 @@ export interface Project {
   colors: [string, string];
   image: string;
   liveUrl: string;
+  liveLabel?: string;
   repos: ProjectLink[];
 }
 
@@ -54,6 +55,9 @@ export interface Site {
     role: string;
     email: string;
     location: string;
+    country: string;
+    availability: string;
+    resumeUrl: string;
     timezone: string;
     handle: string;
   };
@@ -67,13 +71,16 @@ export const siteUrl = "https://additisla.dev";
 
 export const site = {
   profile: {
-    name: "Rehat Islam Addit",
-    initials: "A",
+    name: "Rehat Islam",
+    initials: "R",
     role: "Full-stack Developer",
-    email: "additisla@gmail.com",
+    email: "rehatislam27102007@gmail.com",
     location: "Narshingdi, Bangladesh",
+    country: "Bangladesh",
+    availability: "Open to full-time opportunities & select projects",
+    resumeUrl: "/Resume.pdf",
     timezone: "Asia/Dhaka",
-    handle: "@additisla",
+    handle: "@rehatislam",
   },
 
   socials: [
@@ -88,7 +95,7 @@ export const site = {
   ],
 
   stats: [
-    { value: 4, suffix: "", label: "Projects" },
+    { value: 5, suffix: "", label: "Projects" },
     { value: 4, suffix: "", label: "Notes" },
     { value: 4, suffix: "", label: "Experiments" },
     { value: 2, suffix: "", label: "Palettes" },
@@ -97,8 +104,30 @@ export const site = {
   // Sample project and note content - replace with your own before publishing.
   projects: [
     {
-      slug: "fixmate",
+      slug: "route-scope",
       index: "01",
+      title: "RouteScope",
+      category: "Developer tools",
+      year: "2026",
+      description: "A CLI that maps every Express route, resolves nested mounts, and flags duplicates and unprotected endpoints.",
+      longDescription:
+        "RouteScope statically analyses an Express codebase and composes nested router mounts into their real, fully-qualified paths. It reports duplicate routes, same-shape collisions, potentially unprotected endpoints, and routers that never reach an app entry point — as a terminal table, JSON, Markdown, or Mermaid diagram.",
+      role: "Design & development",
+      stack: ["Node.js", "JavaScript", "Acorn", "Commander", "fast-glob", "Vitest"],
+      highlights: [
+        "Built an Acorn-based parser and mount-graph resolver that turns nested Express routers into fully-qualified paths with inherited auth.",
+        "Added duplicate, same-shape collision, and unprotected-route analysis with configurable auth heuristics and public route allow-lists.",
+        "Shipped table, JSON, Markdown, and Mermaid reporters plus --fail-on exit codes for CI, covered by Vitest on Node 20, 22, and 24.",
+      ],
+      colors: ["#bef264", "#5eead4"],
+      image: "/projects/route-scope.png",
+      liveUrl: "https://www.npmjs.com/package/routescope",
+      liveLabel: "View on npm",
+      repos: [{ label: "GitHub repo", url: "https://github.com/rehat2007/route_scope" }],
+    },
+    {
+      slug: "fixmate",
+      index: "02",
       title: "FixMate",
       category: "Full-stack",
       year: "2026",
@@ -122,7 +151,7 @@ export const site = {
     },
     {
       slug: "studiospace",
-      index: "02",
+      index: "03",
       title: "StudioSpace",
       category: "Marketplace",
       year: "2026",
@@ -146,7 +175,7 @@ export const site = {
     },
     {
       slug: "bazar-dor",
-      index: "03",
+      index: "04",
       title: "Bazar Dor",
       category: "Data",
       year: "2026",
@@ -167,7 +196,7 @@ export const site = {
     },
     {
       slug: "nova",
-      index: "04",
+      index: "05",
       title: "Nova",
       category: "E-commerce",
       year: "2026",

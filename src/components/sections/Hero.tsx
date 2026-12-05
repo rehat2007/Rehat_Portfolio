@@ -101,11 +101,11 @@ export function Hero() {
         <div className="hero-copy">
           <p className="hero-kicker">
             <span className="status-dot" aria-hidden="true" />
-            <span>Available for select projects</span>
+            <span>{site.profile.availability}</span>
             <span className="kicker-sep" aria-hidden="true">
               /
             </span>
-            <span>{site.profile.location}</span>
+            <span>{site.profile.country}</span>
           </p>
 
           <h1>
@@ -120,13 +120,23 @@ export function Hero() {
           </h1>
 
           <p className="hero-sub">
-            I&rsquo;m <strong>{site.profile.name}</strong>, a full-stack developer building fast,
-            reliable products from database to interface. Currently open to select projects.
+            I&rsquo;m <strong>{site.profile.name}</strong>, a full-stack developer building end-to-end
+            web applications, from scalable backend systems and APIs to intuitive user interfaces.
+            I focus on creating practical, reliable, and user-centered digital products.
           </p>
 
           <div className="hero-actions">
             <a className="btn btn--primary" href="#work">
               View selected work
+              <Icon name="arrowUpRight" className="btn-icon" />
+            </a>
+            <a
+              className="btn btn--ghost"
+              href={site.profile.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Resume
               <Icon name="arrowUpRight" className="btn-icon" />
             </a>
             <a className="btn btn--ghost" href="#contact">

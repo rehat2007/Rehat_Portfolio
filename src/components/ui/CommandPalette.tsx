@@ -1,11 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Command } from "cmdk";
 import { useTheme } from "next-themes";
 import { site } from "@/content/site";
 import { copyText } from "@/lib/clipboard";
 import { getLenis, startLenis, stopLenis } from "@/lib/lenis";
+import { useDialogScroll } from "@/lib/useDialogScroll";
 import { isExternal } from "@/lib/utils";
 import { Icon } from "@/components/ui/Icons";
 import { useToast } from "@/components/providers/ToastProvider";
@@ -20,6 +21,7 @@ const SECTIONS = [
 
 export function CommandPalette() {
   const [open, setOpen] = useState(false);
+  const listRef = useRef<HTMLDivElement>(null);
   const { resolvedTheme, setTheme } = useTheme();
   const { toast } = useToast();
 
@@ -63,6 +65,8 @@ export function CommandPalette() {
     else startLenis();
     return () => startLenis();
   }, [open]);
+
+  useDialogScroll(listRef, open);
 
   const closeThen = useCallback((action: () => void) => {
     setOpen(false);
@@ -123,7 +127,7 @@ export function CommandPalette() {
         <kbd>Esc</kbd>
       </div>
 
-      <Command.List className="palette-list" aria-label="Search results">
+      <Command.List className="palette-list" ref={listRef} data-lenis-prevent aria-label="Search results">
         <Command.Empty className="palette-empty">No results.</Command.Empty>
 
         <Command.Group heading="Sections">

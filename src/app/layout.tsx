@@ -35,7 +35,7 @@ const mono = JetBrains_Mono({
 });
 
 const title = `${site.profile.name} — ${site.profile.role}`;
-const description = `Portfolio of ${site.profile.name}, a full-stack developer building fast, reliable web products from database to interface.`;
+const description = `Portfolio of ${site.profile.name}, a full-stack developer building end-to-end web applications from scalable backends and APIs to intuitive user interfaces.`;
 
 export const metadata: Metadata = {
   title,

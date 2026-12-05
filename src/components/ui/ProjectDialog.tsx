@@ -2,9 +2,11 @@
 
 import { useCallback, useEffect, useRef } from "react";
 import type { CSSProperties } from "react";
+import Image from "next/image";
 import { site } from "@/content/site";
 import { gsap } from "@/lib/gsap";
 import { startLenis, stopLenis } from "@/lib/lenis";
+import { useDialogScroll } from "@/lib/useDialogScroll";
 import { pad } from "@/lib/utils";
 import { Icon } from "@/components/ui/Icons";
 
@@ -56,6 +58,9 @@ export function ProjectDialog({ index, onClose, onNavigate }: ProjectDialogProps
       startLenis();
     };
   }, []);
+
+  // Created after the dialog is shown so the scroll container has real dimensions.
+  useDialogScroll(scrollRef, index !== null, index);
 
   const requestClose = useCallback(() => {
     if (closingRef.current) return;
@@ -111,7 +116,7 @@ export function ProjectDialog({ index, onClose, onNavigate }: ProjectDialogProps
       }}
     >
       <div className="dialog-card" ref={cardRef}>
-        <div className="dialog-scroll" ref={scrollRef}>
+        <div className="dialog-scroll" ref={scrollRef} data-lenis-prevent>
           <div
             className="dialog-hero"
             style={
@@ -121,6 +126,14 @@ export function ProjectDialog({ index, onClose, onNavigate }: ProjectDialogProps
               } as CSSProperties
             }
           >
+            <Image
+              src={project.image}
+              alt=""
+              fill
+              sizes="(max-width: 780px) 100vw, 780px"
+              className="dialog-hero-image"
+              draggable={false}
+            />
             <div className="dialog-hero-top">
               <span>
                 {project.index} — {project.category}
@@ -145,7 +158,7 @@ export function ProjectDialog({ index, onClose, onNavigate }: ProjectDialogProps
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <span>Live site</span>
+                <span>{project.liveLabel ?? "Live site"}</span>
                 <Icon name="arrowUpRight" />
               </a>
               {project.repos.map((repo) => (

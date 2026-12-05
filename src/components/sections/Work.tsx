@@ -18,6 +18,7 @@ const FILTERS: Array<{ value: Filter; label: string }> = [
   { value: "Marketplace", label: "Marketplace" },
   { value: "Data", label: "Data" },
   { value: "E-commerce", label: "E-commerce" },
+  { value: "Developer tools", label: "Developer tools" },
 ];
 
 const GITHUB_URL =
