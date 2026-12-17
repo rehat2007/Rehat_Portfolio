@@ -15,7 +15,7 @@ export function ThemeToggle() {
   useEffect(() => {
     if (!resolvedTheme) return;
     const meta = document.querySelector('meta[name="theme-color"]');
-    meta?.setAttribute("content", resolvedTheme === "light" ? "#f5f2ea" : "#08090a");
+    meta?.setAttribute("content", resolvedTheme === "light" ? "#f4f1e8" : "#10110f");
   }, [resolvedTheme]);
 
   const toggle = () => {
